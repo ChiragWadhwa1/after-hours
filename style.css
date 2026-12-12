@@ -262,3 +262,49 @@ body{overflow-x:clip}::selection{background:#dccdf2;color:#292334}
     width: min(100%, 340px);
   }
 }
+/* ==========================================================================
+   Smooth One-Time Scroll Reveals & Anti-Jitter Stabilization
+   ========================================================================== */
+.ah-reveal {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  will-change: opacity, transform;
+}
+
+.ah-reveal.is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition: opacity 0.7s var(--motion), transform 0.7s var(--motion);
+}
+
+.ah-reveal.is-settled {
+  opacity: 1;
+  transform: none;
+  will-change: auto;
+  transition: none;
+}
+
+.opening-copy {
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+@media (max-width: 800px) {
+  .ah-reveal {
+    transform: translate3d(0, 10px, 0);
+  }
+  .ah-reveal.is-revealed {
+    transition: opacity 0.52s var(--motion), transform 0.52s var(--motion);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ah-reveal,
+  .ah-reveal.is-revealed,
+  .ah-reveal.is-settled {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    will-change: auto !important;
+  }
+}
